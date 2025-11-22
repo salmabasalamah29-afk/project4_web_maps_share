@@ -17,13 +17,13 @@ public class MainActivity extends AppCompatActivity {
 
         EditText inputUrl = findViewById(R.id.input_url);
         EditText inputLocation = findViewById(R.id.input_location);
-        EditText inputPhone = findViewById(R.id.input_phone);
+        EditText inputText = findViewById(R.id.input_phone); // ID TETAP SAMA
 
         Button btnOpenWebsite = findViewById(R.id.btn_open_website);
         Button btnOpenLocation = findViewById(R.id.btn_open_location);
-        Button btnCall = findViewById(R.id.btn_call);
+        Button btnShareText = findViewById(R.id.btn_call); // ID TETAP SAMA
 
-        // 1. Open Website
+        // 1. Open Website (TETAP SAMA)
         btnOpenWebsite.setOnClickListener(v -> {
             String url = inputUrl.getText().toString().trim();
             if (!url.isEmpty()) {
@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 2. Open Maps Location
+        // 2. Open Maps Location (TETAP SAMA)
         btnOpenLocation.setOnClickListener(v -> {
             String location = inputLocation.getText().toString().trim();
             if (!location.isEmpty()) {
@@ -48,15 +48,16 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 3. Call Phone Number
-        btnCall.setOnClickListener(v -> {
-            String phone = inputPhone.getText().toString().trim();
-            if (!phone.isEmpty()) {
-                Uri callUri = Uri.parse("tel:" + phone);
-                Intent callIntent = new Intent(Intent.ACTION_DIAL, callUri);
-                startActivity(callIntent);
+        // 3. UBAH: Call menjadi Share Text
+        btnShareText.setOnClickListener(v -> {
+            String textToShare = inputText.getText().toString().trim();
+            if (!textToShare.isEmpty()) {
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_TEXT, textToShare);
+                startActivity(Intent.createChooser(shareIntent, "Bagikan teks via"));
             } else {
-                Toast.makeText(this, "Masukkan nomor telepon dulu", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Masukkan text untuk dibagikan dulu", Toast.LENGTH_SHORT).show();
             }
         });
     }
